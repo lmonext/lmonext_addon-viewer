@@ -8,6 +8,11 @@ Die vollständige Entwicklungshistorie bis zur Extraktion steht im
 CHANGELOG.md des LMOnext-Kernprojekts unter den Abschnitten
 `addon/viewer/*`.
 
+## Version 3.2.3
+
+- Bugfix (Kachel-Ansicht): Die Pfeile zum Blättern der Tage führten auf den direkten Pfad addon/viewer/lmo-viewer.php, der per addon/.htaccess gesperrt ist (403) und seit der Sicherheitsüberarbeitung auch nicht mehr existiert. Sie laufen jetzt über addon-run.php?addon=spieltag-viewer&file=lmo-viewer.php&...
+- Kommentar-Korrektur: include-Beispiele nennen den tatsächlichen Ordnernamen "spieltag-viewer".
+
 ## Aktuelle Version: 3.0.1
 
 - Als eigenständiges addon.json-Paket verpackt (Templates/Sprachdateien

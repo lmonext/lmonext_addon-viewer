@@ -2,7 +2,7 @@
 /**
  * Project: LMOnext
  * Filename: addon/viewer/lmo-viewer.php
- * Fileversion: 3.2.1
+ * Fileversion: 3.2.2
  *
  * PHP version 8.2
  *
@@ -18,7 +18,7 @@
  *   $vw_ligen = '3,7,12';
  *   $vw_von   = '01.03.2026';   // optional, Standard: heute-7
  *   $vw_bis   = '31.03.2026';   // optional, Standard: heute+7
- *   include(__DIR__.'/addon/viewer/lmo-viewer.php');
+ *   include(__DIR__.'/addon/spieltag-viewer/lmo-viewer.php');
  *
  *   Per IFrame (ueber addon-run.php, siehe Hinweis unten):
  *   .../addon-run.php?addon=spieltag-viewer&file=lmo-viewer.php&vw_ligen=3,7&vw_von=01.03.2026&vw_bis=31.03.2026
@@ -27,7 +27,7 @@
  *
  *   $vw_ligen    = '3,7,12';
  *   $vw_template = 'kacheln';
- *   include(__DIR__.'/addon/viewer/lmo-viewer.php');
+ *   include(__DIR__.'/addon/spieltag-viewer/lmo-viewer.php');
  *
  *   Per IFrame (ueber den zentralen Standalone-Controller, siehe
  *   addon-run.php im Projekt-Root - direkte Aufrufe der .php-Datei sind
@@ -271,12 +271,14 @@ function vwRenderTilesPage(array $ligenIds, \DateTime $windowStart, \DateTime $s
     }
 
     // Pfeil-URLs
-    $addonUrl   = vwProjectRootUrlPrefix() . 'addon/viewer/lmo-viewer.php';
+    // Direkte Aufrufe von addon/spieltag-viewer/lmo-viewer.php sind per addon/.htaccess
+    // gesperrt - die Pfeil-Links müssen über den zentralen Einstieg addon-run.php laufen.
+    $addonUrl   = vwProjectRootUrlPrefix() . 'addon-run.php';
     $ligenParam = implode(',', $ligenIds);
     $selDate   = $selectedDay->format('Y-m-d');
     $leftDate  = (clone $windowStart)->modify('-1 day')->format('Y-m-d');
     $rightDate = (clone $windowStart)->modify('+1 day')->format('Y-m-d');
-    $baseQ = 'vw_ligen=' . urlencode($ligenParam) . '&vw_template=kacheln';
+    $baseQ = 'addon=spieltag-viewer&file=lmo-viewer.php&vw_ligen=' . urlencode($ligenParam) . '&vw_template=kacheln';
     $leftUrl  = h($addonUrl . '?' . $baseQ . '&vw_start=' . $leftDate . '&vw_tag=' . $selDate);
     $rightUrl = h($addonUrl . '?' . $baseQ . '&vw_start=' . $rightDate . '&vw_tag=' . $selDate);
 
