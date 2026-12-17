@@ -8,6 +8,10 @@ Die vollständige Entwicklungshistorie bis zur Extraktion steht im
 CHANGELOG.md des LMOnext-Kernprojekts unter den Abschnitten
 `addon/viewer/*`.
 
+## Version 3.2.4
+
+- homepage in addon.json zeigt auf die umbenannte GitHub-Organisation (github.com/lmonext/...), damit der Update-Check im Addon-Manager Releases ohne Umweg über die alte Adresse findet (addon.json).
+
 ## Version 3.2.3
 
 - Bugfix (Kachel-Ansicht): Die Pfeile zum Blättern der Tage führten auf den direkten Pfad addon/viewer/lmo-viewer.php, der per addon/.htaccess gesperrt ist (403) und seit der Sicherheitsüberarbeitung auch nicht mehr existiert. Sie laufen jetzt über addon-run.php?addon=spieltag-viewer&file=lmo-viewer.php&...
